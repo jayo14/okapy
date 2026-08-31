@@ -69,10 +69,12 @@ class StateReconciler:
 
         inspector = ProjectInspector(self.root)
         actual_profile = inspector.inspect()
-        actual_features = set(actual_profile.detected_features)
+        from okepy.core.registry import get_feature
+        actual_features = {f for f in actual_profile.detected_features if get_feature(f) is not None}
 
         added = sorted(desired_features - actual_features)
         removed = sorted(actual_features - desired_features)
+
         modified = []
 
         if desired_cfg.project.framework.lower() != actual_profile.framework.lower() and actual_profile.framework != "None":
