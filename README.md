@@ -79,6 +79,19 @@ okepy context --agent cursor
 okepy context --agent all
 ```
 
+### `okepy skill` — Manage and install agent skills
+
+List, inspect, and install official AI Agent Skills (`okepy skill list`, `okepy skill show`, `okepy skill path`, `okepy skill install`):
+
+```bash
+okepy skill list
+okepy skill show okepy
+okepy skill path okepy
+okepy skill install --agent claude
+okepy skill install --agent cursor --dry-run
+```
+
+
 ### `okepy doctor` — Diagnose and safely remediate project health
 
 Diagnose project health and automatically remediate low-risk issues safely:
