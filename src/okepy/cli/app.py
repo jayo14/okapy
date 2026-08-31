@@ -8,6 +8,7 @@ from rich.table import Table
 from okepy import __version__
 from okepy.cli.commands.add import add_cmd
 from okepy.cli.commands.create import _create as create_app
+from okepy.cli.commands.diff import diff_cmd
 from okepy.cli.commands.doctor import doctor_cmd
 from okepy.cli.commands.init import init_cmd
 from okepy.cli.commands.remove import remove_cmd
@@ -26,6 +27,8 @@ app.command("init")(init_cmd)
 app.command("add")(add_cmd)
 app.command("remove")(remove_cmd)
 app.command("doctor")(doctor_cmd)
+app.command("diff")(diff_cmd)
+
 
 
 
