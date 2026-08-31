@@ -7,6 +7,7 @@ from rich.table import Table
 
 from okepy import __version__
 from okepy.cli.commands.create import _create as create_app
+from okepy.cli.commands.init import init_cmd
 from okepy.core.registry import list_features, list_frameworks
 from okepy.utils.console import console
 
@@ -18,6 +19,8 @@ app = typer.Typer(
 )
 
 app.add_typer(create_app, name="create")
+app.command("init")(init_cmd)
+
 
 
 def _version_callback(value: bool) -> None:
