@@ -14,6 +14,7 @@ from okepy.cli.commands.diff import diff_cmd
 from okepy.cli.commands.doctor import doctor_cmd
 from okepy.cli.commands.init import init_cmd
 from okepy.cli.commands.remove import remove_cmd
+from okepy.cli.commands.skill import skill_app
 from okepy.core.registry import list_features, list_frameworks
 from okepy.utils.console import console
 
@@ -25,6 +26,7 @@ app = typer.Typer(
 )
 
 app.add_typer(create_app, name="create")
+app.add_typer(skill_app, name="skill")
 app.command("init")(init_cmd)
 app.command("add")(add_cmd)
 app.command("remove")(remove_cmd)
