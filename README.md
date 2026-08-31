@@ -68,6 +68,17 @@ Output machine-readable JSON:
 okepy init --json
 ```
 
+### `okepy context` — Generate AI agent context
+
+Generate high-quality context files (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/okepy.mdc`, `.codex/instructions.md`) to guide AI coding agents:
+
+```bash
+okepy context
+okepy context --agent claude
+okepy context --agent cursor
+okepy context --agent all
+```
+
 ### `okepy doctor` — Diagnose and safely remediate project health
 
 Diagnose project health and automatically remediate low-risk issues safely:
