@@ -260,9 +260,10 @@ class ProjectInspector:
             return "JWT"
         if "django-allauth" in dep_lower or "oauth" in dep_lower:
             return "OAuth2"
-        if "django" in dep_lower:
+        if (self.root / "apps" / "users").exists() or (self.root / "apps" / "auth").exists() or (self.root / "users").exists():
             return "Session / Custom"
         return "None"
+
 
     def _detect_redis(self, dep_content: str) -> bool:
         if "redis" in dep_content.lower():
