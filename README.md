@@ -68,9 +68,19 @@ Output machine-readable JSON:
 okepy init --json
 ```
 
+### `okepy doctor` — Diagnose and safely remediate project health
+
+Diagnose project health and automatically remediate low-risk issues safely:
+
+```bash
+okepy doctor
+okepy doctor --fix
+okepy doctor --fix --dry-run
+```
+
 ### `okepy add <feature>` — Add modular capabilities
 
-Add features like `auth`, `jwt`, `postgres`, `redis`, `celery`, `docker`, `github-actions` idempotently:
+Add features like `auth`, `jwt`, `postgres`, `redis`, `celery`, `docker`, `github_actions` idempotently:
 
 ```bash
 okepy add redis
@@ -85,6 +95,39 @@ Safely remove modular features with dependency checks and file safety guarantees
 ```bash
 okepy remove redis
 okepy remove docker --dry-run
+```
+
+### `okepy diff` & `okepy apply` — Declarative project configuration (`okepy.yaml`)
+
+Define desired project state in `okepy.yaml`:
+
+```yaml
+project:
+  name: my-api
+  framework: fastapi
+
+database:
+  engine: postgres
+
+auth:
+  provider: jwt
+
+infrastructure:
+  redis: true
+  celery: true
+  docker: true
+```
+
+Compare desired vs actual state:
+```bash
+okepy diff
+okepy diff --json
+```
+
+Reconcile state:
+```bash
+okepy apply
+okepy apply --dry-run
 ```
 
 ---
