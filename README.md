@@ -8,7 +8,9 @@
 
 # okepy
 
-Scaffolds production-ready Python backend projects with an interactive wizard. Think `create-vite` for Python — no more copy-pasting boilerplate.
+> **okepy — the production toolkit for Python backends and AI coding agents.**
+
+`okepy` is a developer and agent infrastructure layer for creating, evolving, validating, and maintaining Python backend projects.
 
 ```bash
 uvx okepy create
@@ -38,68 +40,52 @@ Windows (PowerShell):
 irm https://raw.githubusercontent.com/Okapi-Labs/okepy/main/scripts/install.ps1 | iex
 ```
 
-These scripts download the latest wheel and install it. By default they use **`pipx`** (which isolates the CLI in its own virtual environment and works on externally-managed Python installs — the `externally-managed-environment` / PEP 668 error). If `pipx` is unavailable they fall back to `pip`. They also fall back to the PyPI wheel when a GitHub release has no attached asset, so the command works regardless. Override the install backend with `OKEPY_BIN="pip"` or `OKEPY_BIN="uv pip"`.
+## 2. Core Commands
 
-### Automated releases
+### `okepy create` — Scaffold a new project
 
-Releases are fully automatic. Every push to `main` bumps the **patch** version (0.2.0 → 0.2.1 → … → 0.3.0), tags it as `vX.Y.Z`, and that tag triggers a build that publishes to **PyPI** and creates a **GitHub release** with the wheel attached. The install commands above then pick up the new version automatically — no manual steps.
-
-To cut a **minor** or **major** release instead, set the next version before pushing:
-
-```bash
-python scripts/bump_version.py minor   # or: major
-git commit -am "Bump version to $(grep '^version' pyproject.toml | cut -d'"' -f2)"
-git push                               # autorelease tags vX.Y.Z from your commit
-```
-
-The `PYPI_API_TOKEN` repository secret must be set for the PyPI publish step.
-
-## 2. Create a project
-
-Run the wizard:
+Run the interactive wizard:
 ```bash
 okepy create
 ```
 
-Pick your framework, database, auth methods, and features from the prompts. The CLI generates a complete project with a virtual environment, dependencies installed, and everything wired together.
-
-Skip the prompts for scripting or CI:
+Or non-interactive:
 ```bash
 okepy create --name myapi --framework django --type api --defaults
 ```
 
-Available flags:
-- `--framework` — `django`, `fastapi`, `flask`
-- `--type` — `api`, `ssr`, `hybrid`
-- `--database` — `sqlite`, `postgres`
-- `--deploy` — `none`, `docker`
-- `--with` — feature flags like `auth`, `jwt`, `postgres`, `celery`, `docker`, `s3`, `social`, and more
-- `--defaults` — skip all prompts with sensible defaults
-- `--force` — overwrite existing directory
+### `okepy init` — Adopt okepy in an existing project
 
-## 3. Run it
-
-macOS / Linux:
+Inspect an existing repository and generate a structured project profile with maturity score and recommendations:
 
 ```bash
-cd myapi
-cp .env.example .env
-source .venv/bin/activate
-python3 manage.py migrate
-python3 manage.py runserver
+cd my-existing-project
+okepy init
 ```
 
-Windows:
-
-```powershell
-cd myapi
-copy .env.example .env
-.venv\Scripts\activate
-python manage.py migrate
-python manage.py runserver
+Output machine-readable JSON:
+```bash
+okepy init --json
 ```
 
-Your API is live at `http://localhost:8000`.
+### `okepy add <feature>` — Add modular capabilities
+
+Add features like `auth`, `jwt`, `postgres`, `redis`, `celery`, `docker`, `github-actions` idempotently:
+
+```bash
+okepy add redis
+okepy add celery
+okepy add docker --dry-run
+```
+
+### `okepy remove <feature>` — Remove capabilities safely
+
+Safely remove modular features with dependency checks and file safety guarantees:
+
+```bash
+okepy remove redis
+okepy remove docker --dry-run
+```
 
 ---
 
@@ -108,13 +94,11 @@ Your API is live at `http://localhost:8000`.
 | Category | Features |
 |----------|----------|
 | Auth | Email/password, JWT, refresh tokens, Google OAuth, GitHub OAuth, magic link, OTP |
-| Database | PostgreSQL, SQLite |
-| Infrastructure | Redis, Celery, Docker |
+| Database | PostgreSQL, MySQL, SQLite |
+| Infrastructure | Redis, Celery, Docker, Docker Compose |
 | Storage | AWS S3, Cloudinary |
 | Docs | Swagger, ReDoc |
 | Quality | Pytest, logging, GitHub Actions |
-
-Pass any combination: `okepy create --with auth --with jwt --with docker --with s3`
 
 ## Contributing
 
