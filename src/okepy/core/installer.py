@@ -42,7 +42,7 @@ class FeatureInstaller:
         
         ctx = build_context(cfg, base_dir=self.root.parent)
         ctx.project_dir = self.root
-        ctx.config.selected_features = profile.detected_features
+        ctx.set("selected_features", profile.detected_features)
         return ctx
 
     def install(self, feature_name: str) -> list[InstallStepResult]:
@@ -103,8 +103,11 @@ class FeatureInstaller:
                 )
             else:
                 f.install(context)
-                if f.name not in context.config.selected_features:
-                    context.config.selected_features.append(f.name)
+                curr = context.features
+                if f.name not in curr:
+                    curr.append(f.name)
+                    context.set("selected_features", curr)
+
                 
                 messages = [f"✓ {f.summary()} configured"] + (plans or ["Installation complete."])
                 results.append(

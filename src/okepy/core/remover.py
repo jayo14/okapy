@@ -44,7 +44,7 @@ class FeatureRemover:
 
         ctx = build_context(cfg, base_dir=self.root.parent)
         ctx.project_dir = self.root
-        ctx.config.selected_features = profile.detected_features
+        ctx.set("selected_features", profile.detected_features)
         return ctx
 
     def find_dependents(self, feature_name: str, context: ProjectContext) -> list[str]:
@@ -99,8 +99,11 @@ class FeatureRemover:
             )
 
         feat.remove(context)
-        if feat.name in context.config.selected_features:
-            context.config.selected_features.remove(feat.name)
+        curr = context.features
+        if feat.name in curr:
+            curr.remove(feat.name)
+            context.set("selected_features", curr)
+
 
         return RemoveStepResult(
             feature_name=feat.name,
