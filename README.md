@@ -154,6 +154,12 @@ okepy apply --dry-run
 | Docs | Swagger, ReDoc |
 | Quality | Pytest, logging, GitHub Actions |
 
+## AI Agent Skill
+
+`okepy` includes an official [Agent Skill](skills/okepy/SKILL.md) that teaches AI coding agents (Antigravity/AGY, Claude Code, Cursor, Codex) to use `okepy` as their Python backend infrastructure tool.
+
+See [docs/agent-skill-setup.md](docs/agent-skill-setup.md) for installation and configuration instructions.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -161,3 +167,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 MIT
+
